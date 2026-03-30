@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Proposals (kept local only)
+PROPOSAL.md
+docs/gsoc-proposal.md
+
+# Build output
+dist/
+build/
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linear $defs Chain (A -> B -> C)",
+  "type": "object",
+  "$defs": {
+    "person": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "$ref": "#/$defs/address" }
+      }
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "street": { "type": "string" },
+        "country": { "$ref": "#/$defs/country" }
+      }
+    },
+    "country": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 2 }
+      }
+    }
+  },
+  "properties": {
+    "user": { "$ref": "#/$defs/person" }
+  }
+}

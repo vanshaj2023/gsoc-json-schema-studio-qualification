@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Diamond Dependency (A -> B, A -> C, B -> D, C -> D)",
+  "type": "object",
+  "$defs": {
+    "fullRecord": {
+      "type": "object",
+      "properties": {
+        "personal": { "$ref": "#/$defs/personalInfo" },
+        "employment": { "$ref": "#/$defs/employmentInfo" }
+      }
+    },
+    "personalInfo": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "contact": { "$ref": "#/$defs/contactInfo" }
+      }
+    },
+    "employmentInfo": {
+      "type": "object",
+      "properties": {
+        "company": { "type": "string" },
+        "contact": { "$ref": "#/$defs/contactInfo" }
+      }
+    },
+    "contactInfo": {
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "record": { "$ref": "#/$defs/fullRecord" }
+  }
+}

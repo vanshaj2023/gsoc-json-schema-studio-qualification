@@ -1,0 +1,13 @@
+{
+  "name": "gsoc-json-schema-studio-qualification",
+  "version": "1.0.0",
+  "description": "GSoC 2026 qualification task for JSON Schema Studio",
+  "type": "module",
+  "scripts": {
+    "test": "npx tsx src/topological-sort.test.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

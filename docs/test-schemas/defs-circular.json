@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Circular $defs (tree node referencing itself)",
+  "type": "object",
+  "$defs": {
+    "treeNode": {
+      "type": "object",
+      "properties": {
+        "value": { "type": "string" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/treeNode" }
+        }
+      }
+    },
+    "linkedListNode": {
+      "type": "object",
+      "properties": {
+        "data": { "type": "integer" },
+        "next": { "$ref": "#/$defs/linkedListNode" }
+      }
+    }
+  },
+  "properties": {
+    "tree": { "$ref": "#/$defs/treeNode" },
+    "list": { "$ref": "#/$defs/linkedListNode" }
+  }
+}

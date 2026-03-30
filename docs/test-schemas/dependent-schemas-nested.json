@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User Profile",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "is_employee": { "type": "boolean" },
+    "wants_newsletter": { "type": "boolean" }
+  },
+  "dependentSchemas": {
+    "is_employee": {
+      "properties": {
+        "employee_id": { "type": "string", "pattern": "^EMP-[0-9]{5}$" },
+        "department": {
+          "type": "string",
+          "enum": ["engineering", "marketing", "sales", "hr"]
+        },
+        "start_date": { "type": "string", "format": "date" }
+      },
+      "required": ["employee_id", "department"]
+    },
+    "wants_newsletter": {
+      "properties": {
+        "newsletter_frequency": {
+          "type": "string",
+          "enum": ["daily", "weekly", "monthly"]
+        }
+      },
+      "required": ["email"]
+    }
+  }
+}
